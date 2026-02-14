@@ -1,7 +1,25 @@
 {
-  "name": "celestial-crater",
-  "type": "module",
+  "name": "oilinswater.github.io",
   "version": "0.0.1",
+  "description": "Design portfolio and blog.",
+  "keywords": [
+    "design",
+    "ux",
+    "product",
+    "portfolio"
+  ],
+  "homepage": "https://github.com/oilsinwater/oilsinwater.github.io#readme",
+  "bugs": {
+    "url": "https://github.com/oilsinwater/oilsinwater.github.io/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oilsinwater/oilsinwater.github.io.git"
+  },
+  "license": "CC-BY-4.0",
+  "author": "Philliph Drummond",
+  "type": "module",
+  "main": "index.js",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
