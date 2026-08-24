@@ -1,22 +1,29 @@
 ---
-import Container from "@components/Container.astro";
-import { SITE } from "@consts";
-const year = new Date().getFullYear();
+import { SITE, SOCIALS } from "@consts";
 ---
 
 <footer class="site-footer">
-  <Container size="lg">
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div class="text-mono text-xs">
-        <span class="text-[var(--ink-muted)]">© {year}</span>
-        <span class="mx-2 text-[var(--rule-strong)]">/</span>
-        <span class="text-[var(--ink)]">{SITE.TITLE}</span>
-        <span class="mx-2 text-[var(--rule-strong)]">/</span>
-        <span class="text-[var(--ink-muted)]">{SITE.LOCATION}</span>
+  <div class="page">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="/" class="footer-wordmark">
+          <img src="/logo.svg" alt="" class="glyph" width="20" height="20" aria-hidden="true" />
+          <span>{SITE.TITLE}</span>
+        </a>
       </div>
-      <div class="text-mono text-xs text-[var(--ink-muted)]">
-        Built with Astro · designed for the dark
+      <div class="footer-col">
+        {
+          SOCIALS.map((social) => (
+            <a href={social.HREF}>
+              {social.NAME}
+            </a>
+          ))
+        }
+      </div>
+      <div class="footer-col">
+        <a href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</a>
+        <span style="color: var(--ink-mute); font-size: 0.8125rem;">© {new Date().getFullYear()}</span>
       </div>
     </div>
-  </Container>
+  </div>
 </footer>

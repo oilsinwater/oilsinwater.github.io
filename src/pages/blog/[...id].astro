@@ -1,94 +1,65 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
-import BackToPrevious from "@components/BackToPrevious.astro";
-import Link from "@components/Link.astro";
 import { readingTime } from "@lib/utils";
-import PostNavigation from "@components/PostNavigation.astro";
-import TableOfContents from "@components/TableOfContents.astro";
+import { SITE } from "@consts";
 
 export async function getStaticPaths() {
   const posts = (await getCollection("blog"))
-    .filter((post) => !post.data.draft)
+    .filter((p) => !p.data.draft)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-  return posts.map((post) => ({
-    params: { id: post.id },
-    props: post,
-  }));
+  return posts.map((p) => ({ params: { id: p.id }, props: p }));
 }
 
 type Props = CollectionEntry<"blog">;
 
 const posts = (await getCollection("blog"))
-  .filter((post) => !post.data.draft)
+  .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-function getNextPost() {
-  for (const post of posts) {
-    if (post.id === Astro.params.id) {
-      return posts[posts.indexOf(post) + 1];
-    }
-  }
-}
-function getPrevPost() {
-  for (const post of posts) {
-    if (post.id === Astro.params.id) {
-      return posts[posts.indexOf(post) - 1];
-    }
-  }
-}
-
-const nextPost = getNextPost();
-const prevPost = getPrevPost();
-
 const post = Astro.props;
-const { Content, headings } = await render(post);
+const { Content } = await render(post);
+
+const dateFmt = post.data.date.toLocaleDateString("en-US", {
+  month: "long", day: "2-digit", year: "numeric",
+});
+
+const idx = posts.findIndex((p) => p.id === post.id);
+const newer = posts[idx - 1] ?? null;
+const older = posts[idx + 1] ?? null;
 ---
 
 <Layout title={post.data.title} description={post.data.description}>
-  <Container size="lg">
-    <div class="mb-12">
-      <BackToPrevious href="/blog">Back to writing</BackToPrevious>
+  <article style="max-width: 720px;">
+    <div style="color: var(--accent); font-size: 0.875rem; margin-bottom: 8px;">
+      <a href="/blog">Writing</a> / {dateFmt}{post.body ? ` · ${readingTime(post.body)}` : ""}
     </div>
+    <h1 class="hero-headline" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 24px;">
+      {post.data.title}
+    </h1>
+    <p class="hero-lede" style="margin-bottom: 32px;">{post.data.description}</p>
+    <Content />
 
-    <header class="mb-12 flex flex-col gap-6 border-b border-[var(--rule)] pb-12">
-      <div class="text-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-        Note · <FormattedDate date={post.data.date} />
-        {
-          post.body && (
-            <>
-              <span class="mx-2 text-[var(--rule-strong)]">·</span>
-              <span>{readingTime(post.body)}</span>
-            </>
-          )
-        }
-      </div>
-      <h1 class="text-display max-w-4xl">{post.data.title}</h1>
-      <p class="text-lede">{post.data.description}</p>
-      {
-        post.data.tags && post.data.tags.length > 0 && (
-          <div class="flex flex-wrap gap-2">
-            {post.data.tags.map((tag) => (
-              <Link
-                href={`/tags/${tag}`}
-                class="rounded border border-[var(--rule)] px-2.5 py-1 text-mono text-xs text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--secondary)]"
-              >
-                {tag}
-              </Link>
-            ))}
-          </div>
-        )
-      }
-    </header>
-
-    {headings.length > 0 && <TableOfContents headings={headings} />}
-
-    <article>
-      <Content />
-    </article>
-
-    <PostNavigation prevPost={prevPost} nextPost={nextPost} />
-  </Container>
+    {(newer || older) && (
+      <nav style="margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+        <div>
+          {newer && (
+            <a href={`/blog/${newer.id}`}>
+              <span style="color: var(--accent); font-size: 0.8125rem;">←</span>
+              <span style="display: block; font-size: 0.875rem; font-weight: 600; color: var(--ink);">{newer.data.title}</span>
+            </a>
+          )}
+        </div>
+        <div style="text-align: right;">
+          {older && (
+            <a href={`/blog/${older.id}`}>
+              <span style="color: var(--accent); font-size: 0.8125rem;">→</span>
+              <span style="display: block; font-size: 0.875rem; font-weight: 600; color: var(--ink);">{older.data.title}</span>
+            </a>
+          )}
+        </div>
+      </nav>
+    )}
+  </article>
 </Layout>

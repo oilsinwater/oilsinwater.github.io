@@ -1,58 +1,29 @@
 ---
-import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
 import { SITE } from "@consts";
 
 const navItems = [
+  { href: "/", label: "Index" },
   { href: "/projects", label: "Work" },
   { href: "/blog", label: "Writing" },
   { href: "/about", label: "About" },
 ];
 ---
 
-<header class="site-header" transition:persist>
-  <Container size="lg">
-    <div class="flex items-center justify-between gap-6">
-      <Link href="/" underline={false} class="group flex items-center gap-2.5">
-        <span
-          class="inline-block size-2 rounded-full bg-[var(--primary)] transition-transform duration-300 group-hover:scale-125"
-          aria-hidden="true"
-        ></span>
-        <span class="text-mono text-sm font-medium tracking-wide text-[var(--ink-strong)]">
-          {SITE.TITLE}
-        </span>
-      </Link>
-
-      <nav class="flex items-center gap-1 text-mono text-sm" aria-label="Primary">
+<header class="site-header">
+  <div class="page">
+    <div class="header-grid">
+      <a href="/" class="header-wordmark" aria-label={`${SITE.TITLE} — Home`}>
+        <img src="/logo.svg" alt="" class="glyph" width="22" height="22" aria-hidden="true" />
+        <span>{SITE.TITLE}</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
         {
           navItems.map((item) => (
-            <Link
-              href={item.href}
-              class="rounded px-3 py-1.5 text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--surface)] hover:text-[var(--ink-strong)]"
-            >
-              {item.label}
-            </Link>
+            <a href={item.href}>{item.label}</a>
           ))
         }
-        <span class="mx-2 h-4 w-px bg-[var(--rule)]" aria-hidden="true"></span>
-        <Link
-          href={`mailto:${SITE.EMAIL}`}
-          class="rounded border border-[var(--rule-strong)] px-3 py-1.5 text-[var(--ink-strong)] transition-colors duration-200 hover:border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--secondary)]"
-        >
-          Connect
-        </Link>
+        <a href={`mailto:${SITE.EMAIL}`}>Contact</a>
       </nav>
     </div>
-  </Container>
+  </div>
 </header>
-
-<script>
-  const header = document.querySelector("header.site-header");
-  if (header) {
-    const onScroll = () => {
-      header.classList.toggle("scrolled", window.scrollY > 8);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
-</script>

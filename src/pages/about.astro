@@ -1,86 +1,31 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
-import Section from "@components/Section.astro";
-import Link from "@components/Link.astro";
-import { SITE, SOCIALS, ABOUT } from "@consts";
+import { SITE } from "@consts";
 ---
 
-<Layout title={ABOUT.TITLE} description={ABOUT.DESCRIPTION}>
-  <Container size="lg">
-    <Section eyebrow="03 — About" title={ABOUT.TITLE}>
-      <div class="grid grid-cols-1 gap-12 md:grid-cols-3">
-        <div class="md:col-span-2">
-          <article class="space-y-6 text-[var(--ink)]">
-            <p class="text-lede">
-              I'm a product designer working on the protocols that connect
-              people to networks, money, and each other. I'm interested in
-              the design problems at seams — where cryptography meets
-              identity, where infrastructure meets interface, where the
-              protocol is still being decided.
-            </p>
-            <p>
-              Currently based in {SITE.LOCATION}. I work independently and
-              with a small set of long-term collaborators on tooling,
-              research, and the occasional exploratory product. Before
-              this I worked in-house on consumer products and at a design
-              studio serving early-stage teams.
-            </p>
-            <p>
-              My principles are unfashionable. I think design is a
-              load-bearing activity, not a finish — that the values encoded
-              in a system are visible to the people who use it, and that
-              the most rigorous thing a designer can do is to surface the
-              assumption they didn't know they were making.
-            </p>
-            <p>
-              Outside of work I keep a small Are.na board, draw, and
-              occasionally publish on this site.
-            </p>
-          </article>
-        </div>
-        <aside class="flex flex-col gap-6 text-mono text-sm">
-          <div>
-            <div class="text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-              Based in
-            </div>
-            <div class="mt-1 text-[var(--ink-strong)]">{SITE.LOCATION}</div>
-          </div>
-          <div>
-            <div class="text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-              Email
-            </div>
-            <div class="mt-1">
-              <Link
-                href={`mailto:${SITE.EMAIL}`}
-                class="text-[var(--secondary)] hover:text-[var(--ink-strong)]"
-              >
-                {SITE.EMAIL}
-              </Link>
-            </div>
-          </div>
-          <div>
-            <div class="text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-              Elsewhere
-            </div>
-            <ul class="mt-2 flex flex-col gap-2">
-              {
-                SOCIALS.map((social) => (
-                  <li>
-                    <Link
-                      href={social.HREF}
-                      external
-                      class="text-[var(--ink)] hover:text-[var(--secondary)]"
-                    >
-                      {social.NAME}
-                    </Link>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-        </aside>
-      </div>
-    </Section>
-  </Container>
+<Layout title={SITE.TITLE} description={SITE.DESCRIPTION}>
+  <article style="max-width: 720px;">
+    <div style="color: var(--accent); font-size: 0.875rem; margin-bottom: 8px;">About</div>
+    <h1 class="hero-headline" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 24px;">
+      {SITE.TITLE}
+    </h1>
+    <p class="hero-lede" style="margin-bottom: 32px;">{SITE.TAGLINE}</p>
+
+    <p style="margin-bottom: 1em; color: var(--ink); line-height: 1.6;">
+      I'm a product designer working on the protocols that connect
+      people to networks, money, and each other. I'm interested in
+      the design problems at seams — where cryptography meets
+      identity, where infrastructure meets interface, where the
+      protocol is still being decided.
+    </p>
+
+    <p style="margin-bottom: 1em; color: var(--ink); line-height: 1.6;">
+      Currently based in {SITE.LOCATION}. Reach out via
+      <a href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</a>.
+    </p>
+
+    <p style="margin-top: 32px; color: var(--ink-mute); font-size: 0.875rem;">
+      <a href="/">← Home</a>
+    </p>
+  </article>
 </Layout>

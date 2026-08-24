@@ -1,33 +1,24 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
-import Section from "@components/Section.astro";
 
 const posts = await getCollection("blog", ({ data }) => !data.draft);
-const tags = [...new Set(posts.flatMap((post) => post.data.tags || []))].sort();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags || []))].sort();
 ---
 
-<Layout title="Tags" description="Index of tags used in writing.">
-  <Container size="lg">
-    <Section eyebrow="Index" title="Tags">
-      <ul class="flex flex-wrap gap-2">
-        {
-          tags.map((tag) => (
-            <li>
-              <a
-                href={`/tags/${tag}`}
-                class="group inline-flex items-center gap-2 rounded border border-[var(--rule)] px-3 py-1.5 text-mono text-sm text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--secondary)]"
-              >
-                <span>{tag}</span>
-                <span class="text-[var(--ink-muted)]">
-                  ({posts.filter((post) => post.data.tags?.includes(tag)).length})
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </Section>
-  </Container>
+<Layout title="Tags" description="Index of tags.">
+  <header class="column-head" style="margin-bottom: 24px;">
+    <h2>Tags</h2>
+  </header>
+  <ul style="display: flex; flex-wrap: wrap; gap: 24px;">
+    {
+      tags.map((tag) => (
+        <li>
+          <a href={`/tags/${tag}`} style="color: var(--accent); font-size: 0.9375rem;">
+            {tag}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </Layout>

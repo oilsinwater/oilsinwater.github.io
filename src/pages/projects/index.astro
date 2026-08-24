@@ -1,34 +1,31 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
-import Section from "@components/Section.astro";
-import ArrowCard from "@components/ArrowCard.astro";
 import { WORK } from "@consts";
 
 const projects = (await getCollection("projects"))
-  .filter((project) => !project.data.draft)
+  .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const cellLabel = (title: string) =>
+  title.replace(/^#\s*example\s*[—-]\s*/i, "").trim();
 ---
 
 <Layout title={WORK.TITLE} description={WORK.DESCRIPTION}>
-  <Container size="lg">
-    <Section eyebrow="01 — Work" title={WORK.TITLE}>
-      <p class="text-lede mb-10">
-        Selected projects across product design, design systems, and the
-        interfaces of cryptographic infrastructure. Most are explorations
-        rather than shipped products — places where the protocol is still
-        being decided.
-      </p>
-      <ul class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {
-          projects.map((project) => (
-            <li>
-              <ArrowCard entry={project} />
-            </li>
-          ))
-        }
-      </ul>
-    </Section>
-  </Container>
+  <div class="logo-grid">
+    {
+      projects.map((p) => (
+        <a class="logo-cell" href={`/projects/${p.id}`}>
+          <div class="logo-mark">{cellLabel(p.data.title).charAt(0).toUpperCase()}</div>
+          <span class="logo-name">{cellLabel(p.data.title)}</span>
+        </a>
+      ))
+    }
+  </div>
+
+  {
+    projects.length === 0 && (
+      <p style="margin-top: 48px; color: var(--ink-mute);">No entries yet.</p>
+    )
+  }
 </Layout>

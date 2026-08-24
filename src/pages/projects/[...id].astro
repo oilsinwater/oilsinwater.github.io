@@ -1,78 +1,38 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
-import BackToPrevious from "@components/BackToPrevious.astro";
-import Link from "@components/Link.astro";
 import { readingTime } from "@lib/utils";
-import TableOfContents from "@components/TableOfContents.astro";
+import { SITE } from "@consts";
 
 export async function getStaticPaths() {
   const projects = (await getCollection("projects"))
-    .filter((post) => !post.data.draft)
+    .filter((p) => !p.data.draft)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-  return projects.map((project) => ({
-    params: { id: project.id },
-    props: project,
-  }));
+  return projects.map((p) => ({ params: { id: p.id }, props: p }));
 }
 
 type Props = CollectionEntry<"projects">;
 const project = Astro.props;
-const { Content, headings } = await render(project);
+const { Content } = await render(project);
+
+const dateFmt = project.data.date.toLocaleDateString("en-US", {
+  month: "long", day: "2-digit", year: "numeric",
+});
 ---
 
 <Layout title={project.data.title} description={project.data.description}>
-  <Container size="lg">
-    <div class="mb-12">
-      <BackToPrevious href="/projects">Back to work</BackToPrevious>
+  <article style="max-width: 720px;">
+    <div style="color: var(--accent); font-size: 0.875rem; margin-bottom: 8px;">
+      <a href="/projects">Work</a> / {dateFmt}{project.body ? ` · ${readingTime(project.body)}` : ""}
     </div>
-
-    <header class="mb-12 flex flex-col gap-6 border-b border-[var(--rule)] pb-12">
-      <div class="text-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-        Project · <FormattedDate date={project.data.date} />
-        {
-          project.body && (
-            <>
-              <span class="mx-2 text-[var(--rule-strong)]">·</span>
-              <span>{readingTime(project.body)}</span>
-            </>
-          )
-        }
-      </div>
-      <h1 class="text-display max-w-4xl">{project.data.title}</h1>
-      <p class="text-lede">{project.data.description}</p>
-      {
-        (project.data.demoURL || project.data.repoURL) && (
-          <nav class="flex flex-wrap gap-3 text-mono text-sm">
-            {project.data.demoURL && (
-              <Link
-                href={project.data.demoURL}
-                external
-                class="rounded border border-[var(--rule-strong)] px-3 py-1.5 text-[var(--ink-strong)] transition-colors hover:border-[var(--primary)] hover:text-[var(--secondary)]"
-              >
-                Demo
-              </Link>
-            )}
-            {project.data.repoURL && (
-              <Link
-                href={project.data.repoURL}
-                external
-                class="rounded border border-[var(--rule)] px-3 py-1.5 text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink-strong)]"
-              >
-                Repository
-              </Link>
-            )}
-          </nav>
-        )
-      }
-    </header>
-
-    {headings.length > 0 && <TableOfContents headings={headings} />}
-
-    <article>
-      <Content />
-    </article>
-  </Container>
+    <h1 class="hero-headline" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 24px;">
+      {project.data.title}
+    </h1>
+    <p class="hero-lede" style="margin-bottom: 32px;">{project.data.description}</p>
+    <Content />
+    <p style="margin-top: 64px; color: var(--ink-mute); font-size: 0.875rem;">
+      <a href="/projects">← All work</a>
+    </p>
+  </article>
 </Layout>

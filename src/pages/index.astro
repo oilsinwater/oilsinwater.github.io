@@ -1,105 +1,50 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
-import Section from "@components/Section.astro";
-import Hero from "@components/Hero.astro";
-import ArrowCard from "@components/ArrowCard.astro";
-import Link from "@components/Link.astro";
-import { SITE, HOME, SOCIALS, WORK, ABOUT } from "@consts";
+import EntryRow from "@components/EntryRow.astro";
+import { SITE, HOME } from "@consts";
 import { getCollection } from "astro:content";
-import type { CollectionEntry } from "astro:content";
 
-const blog = (await getCollection("blog"))
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
+const projects = (await getCollection("projects"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const projects: CollectionEntry<"projects">[] = (
-  await getCollection("projects")
-)
-  .filter((project) => !project.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
+const posts = (await getCollection("blog"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <Layout title={HOME.TITLE} description={HOME.DESCRIPTION}>
-  <Container size="lg">
-    <Hero />
+  <section>
+    <h1 class="hero-headline">{SITE.TAGLINE}</h1>
+    <p class="hero-lede">{SITE.DESCRIPTION}</p>
+  </section>
 
-    <Section id="work" eyebrow={WORK.TITLE} title="Selected">
-      <ul class="grid grid-cols-1 gap-4 md:grid-cols-2">
+  <section class="peer-grid">
+    <div>
+      <header class="column-head">
+        <h2>Recent work</h2>
+        <a href="/projects">View all</a>
+      </header>
+      <div>
         {
-          projects.map((project) => (
-            <li>
-              <ArrowCard entry={project} />
-            </li>
-          ))
-        }
-      </ul>
-      <div class="mt-8">
-        <Link
-          href="/projects"
-          class="inline-flex items-center gap-2 text-mono text-sm text-[var(--ink)] hover:text-[var(--secondary)]"
-        >
-          See all work <span aria-hidden="true">→</span>
-        </Link>
-      </div>
-    </Section>
-
-    <Section id="writing" eyebrow={ABOUT.TITLE} title="Writing">
-      <ul class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {
-          blog.map((post) => (
-            <li>
-              <ArrowCard entry={post} />
-            </li>
-          ))
-        }
-      </ul>
-      <div class="mt-8">
-        <Link
-          href="/blog"
-          class="inline-flex items-center gap-2 text-mono text-sm text-[var(--ink)] hover:text-[var(--secondary)]"
-        >
-          Read all notes <span aria-hidden="true">→</span>
-        </Link>
-      </div>
-    </Section>
-
-    <Section id="connect" eyebrow="04 — Connect" title="Reach out">
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
-        <div class="md:col-span-2">
-          <p class="text-lede">
-            For project inquiries, design collaboration, or to talk about
-            cryptography, infrastructure, or anything in between — the best
-            way is email. I read everything.
-          </p>
-          <div class="mt-6">
-            <Link
-              href={`mailto:${SITE.EMAIL}`}
-              class="text-mono text-base text-[var(--secondary)] underline-offset-4 hover:text-[var(--ink-strong)] hover:underline"
-            >
-              {SITE.EMAIL}
-            </Link>
-          </div>
-        </div>
-        <ul class="flex flex-col gap-3 text-mono text-sm">
-          {
-            SOCIALS.map((social) => (
-              <li>
-                <Link
-                  href={social.HREF}
-                  external
-                  class="group inline-flex items-center justify-between gap-3 border-b border-[var(--rule)] py-2 text-[var(--ink)] transition-colors duration-200 hover:border-[var(--primary)] hover:text-[var(--secondary)]"
-                >
-                  <span>{social.NAME}</span>
-                  <span class="text-[var(--ink-muted)] group-hover:text-[var(--primary)]" aria-hidden="true">↗</span>
-                </Link>
-              </li>
-            ))
+            projects.length === 0
+              ? <p style="padding: 28px 0; color: var(--ink-mute);">No entries yet.</p>
+              : projects.map((p) => <EntryRow entry={p} />)
           }
-        </ul>
       </div>
-    </Section>
-  </Container>
+    </div>
+    <div>
+      <header class="column-head">
+        <h2>Recent writing</h2>
+        <a href="/blog">View all</a>
+      </header>
+      <div>
+        {
+            posts.length === 0
+              ? <p style="padding: 28px 0; color: var(--ink-mute);">No entries yet.</p>
+              : posts.map((p) => <EntryRow entry={p} />)
+          }
+      </div>
+    </div>
+  </section>
 </Layout>

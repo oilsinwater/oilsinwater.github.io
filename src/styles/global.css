@@ -3,42 +3,34 @@
 @plugin '@tailwindcss/typography';
 
 /* =========================================================================
-   Design tokens — Bain Capital Crypto palette, dark-only
-   =========================================================================
-   --bg       Canvas                #05142b  deep navy
-   --primary  Blue Gem              #340EAF  brand accent
-   --secondary Geyser               #D0E3E3  high-contrast tint / muted text
-   --ink      Body text             derived from secondary
-   --rule     Hairline borders      rgba(secondary, ~14%)
-   --surface  Elevated surface      rgba(secondary, ~4%)
+   Palette — matches BCC's light surface:
+   --bg       canvas                 #ffffff
+   --ink      primary text           #0a0a0a (near-black)
+   --ink-mute secondary text         #595959
+   --rule     hairline rules          rgba(0,0,0,0.18)
+   --accent   Blue Gem — links/meta  #340EAF
    ========================================================================= */
-
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --bg: #05142b;
-  --primary: #340eaf;
-  --primary-soft: #4a2bbf;
-  --secondary: #d0e3e3;
-  --ink: #c8d6d6;
-  --ink-strong: #e6f0f0;
-  --ink-muted: #7a8a8a;
-  --rule: rgba(208, 227, 227, 0.12);
-  --rule-strong: rgba(208, 227, 227, 0.22);
-  --surface: rgba(208, 227, 227, 0.04);
-  --surface-strong: rgba(208, 227, 227, 0.07);
+  --bg: #ffffff;
+  --ink: #0a0a0a;
+  --ink-mute: #595959;
+  --rule: rgba(0, 0, 0, 0.18);
+  --rule-strong: rgba(0, 0, 0, 0.35);
+  --accent: #340eaf;
 
-  --astro-code-foreground: #d0e3e3;
-  --astro-code-background: #0a1f3d;
-  --astro-code-token-comment: #5d6e7a;
-  --astro-code-token-keyword: #8d85ff;
-  --astro-code-token-string: #d0e3e3;
-  --astro-code-token-function: #b3cceb;
-  --astro-code-token-constant: #b3cceb;
-  --astro-code-token-parameter: #4e8fdf;
-  --astro-code-token-string-expression: #bf7db6;
-  --astro-code-token-punctuation: #7a8a8a;
-  --astro-code-token-link: #8d85ff;
+  --astro-code-foreground: #0a0a0a;
+  --astro-code-background: #f5f5f5;
+  --astro-code-token-comment: #767676;
+  --astro-code-token-keyword: #c92a2a;
+  --astro-code-token-string: #1864ab;
+  --astro-code-token-function: #0a0a0a;
+  --astro-code-token-constant: #c92a2a;
+  --astro-code-token-parameter: #1864ab;
+  --astro-code-token-string-expression: #9c36b5;
+  --astro-code-token-punctuation: #595959;
+  --astro-code-token-link: #340eaf;
 }
 
 @theme {
@@ -48,24 +40,13 @@
     Consolas, 'Liberation Mono', 'Courier New', monospace;
 
   --color-bg: var(--bg);
-  --color-primary: var(--primary);
-  --color-primary-soft: var(--primary-soft);
-  --color-secondary: var(--secondary);
   --color-ink: var(--ink);
-  --color-ink-strong: var(--ink-strong);
-  --color-ink-muted: var(--ink-muted);
+  --color-ink-mute: var(--ink-mute);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
-  --color-surface: var(--surface);
-  --color-surface-strong: var(--surface-strong);
-
-  --tracking-tighter: -0.04em;
-  --tracking-tight: -0.02em;
-  --tracking-wide: 0.04em;
-  --tracking-wider: 0.08em;
+  --color-accent: var(--accent);
 }
 
-/* Base reset: keep Tailwind v4 compatibility shims minimal — we override defaults below. */
 @layer base {
   *,
   ::after,
@@ -74,238 +55,349 @@
   ::file-selector-button {
     border-color: var(--color-rule);
   }
-}
 
-/* =========================================================================
-   Page-level defaults
-   ========================================================================= */
-@layer base {
   html {
     background: var(--bg);
     color: var(--ink);
-    scroll-behavior: smooth;
-    scroll-padding-top: 120px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
-  html,
-  body {
-    min-height: 100%;
-  }
-
   body {
     @apply font-sans antialiased;
-    @apply flex flex-col;
     background: var(--bg);
     color: var(--ink);
   }
 
-  /* Selection */
-  ::selection {
-    background: var(--primary);
-    color: var(--secondary);
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 160ms ease;
   }
 
-  /* Focus rings — consistent across the site */
-  :a,
-  button,
-  [role='button'],
-  input,
-  select,
-  textarea {
-    outline-color: var(--primary);
-    outline-offset: 2px;
+  a:hover {
+    color: var(--ink);
   }
 
-  :focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  /* Headings */
   h1, h2, h3, h4, h5, h6 {
-    color: var(--ink-strong);
-    letter-spacing: var(--tracking-tighter);
-    font-weight: 500;
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -0.025em;
   }
 
   hr {
     border-color: var(--rule);
   }
+
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
 }
 
 /* =========================================================================
-   Layout shell
+   Page shell
    ========================================================================= */
 @layer components {
-  header.site-header {
-    @apply fixed left-0 right-0 top-0 z-50;
-    padding: 1.25rem 0;
-    background: color-mix(in oklab, var(--bg) 78%, transparent);
-    backdrop-filter: saturate(160%) blur(10px);
-    -webkit-backdrop-filter: saturate(160%) blur(10px);
-    border-bottom: 1px solid transparent;
-    transition: border-color 240ms ease;
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
   }
 
-  header.site-header.scrolled {
-    border-bottom-color: var(--rule);
+  header.site-header {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
   }
 
   main {
-    @apply flex-1;
-    padding-top: clamp(7rem, 12vh, 10rem);
-    padding-bottom: clamp(6rem, 10vh, 9rem);
+    padding: 48px 0 96px;
   }
 
   footer.site-footer {
-    @apply text-sm;
-    padding: 2rem 0 3rem;
+    padding: 32px 0;
     border-top: 1px solid var(--rule);
-    color: var(--ink-muted);
   }
 
-  /* Article prose — kept simple, dark canvas */
+  /* Article prose — match the rest of the page, not the typography plugin defaults */
   article {
-    @apply prose max-w-full;
-    --tw-prose-body: var(--ink);
-    --tw-prose-headings: var(--ink-strong);
-    --tw-prose-links: var(--secondary);
-    --tw-prose-bold: var(--ink-strong);
-    --tw-prose-quotes: var(--ink-strong);
-    --tw-prose-quote-borders: var(--primary);
-    --tw-prose-code: var(--ink-strong);
-    --tw-prose-pre-bg: var(--astro-code-background);
-    --tw-prose-th-borders: var(--rule-strong);
-    --tw-prose-td-borders: var(--rule);
-    --tw-prose-hr: var(--rule);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.6;
   }
   article :where(h1, h2, h3, h4) {
-    letter-spacing: var(--tracking-tighter);
-    font-weight: 500;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-top: 1.6em;
+    margin-bottom: 0.4em;
+  }
+  article p {
+    margin-bottom: 1em;
   }
   article a {
-    color: var(--secondary);
-    text-decoration-color: color-mix(in oklab, var(--secondary) 30%, transparent);
-    text-underline-offset: 4px;
-    transition: color 240ms ease, text-decoration-color 240ms ease;
+    color: var(--accent);
   }
   article a:hover {
-    color: var(--ink-strong);
-    text-decoration-color: var(--primary);
-  }
-}
-
-/* =========================================================================
-   Utility classes
-   ========================================================================= */
-@layer utilities {
-  .text-eyebrow {
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wider);
-    font-size: 0.75rem;
-    color: var(--ink-muted);
-  }
-
-  .text-display {
-    font-size: clamp(2.5rem, 6vw, 4.75rem);
-    line-height: 1.02;
-    letter-spacing: var(--tracking-tighter);
-    font-weight: 500;
-    color: var(--ink-strong);
-  }
-
-  .text-display-sm {
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    line-height: 1.1;
-    letter-spacing: var(--tracking-tighter);
-    font-weight: 500;
-    color: var(--ink-strong);
-  }
-
-  .text-lede {
-    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-    line-height: 1.5;
     color: var(--ink);
-    max-width: 60ch;
-  }
-
-  .text-mono {
-    font-family: var(--font-mono);
-  }
-
-  .rule {
-    border-color: var(--rule);
-  }
-
-  .surface {
-    background: var(--surface);
-    border: 1px solid var(--rule);
-  }
-
-  .surface-strong {
-    background: var(--surface-strong);
-    border: 1px solid var(--rule-strong);
-  }
-
-  .accent {
-    color: var(--secondary);
-  }
-
-  /* Subtle reveal-on-scroll for sections */
-  .reveal {
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 600ms ease, transform 600ms ease;
-  }
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Back-to-top visibility */
-  html #back-to-top {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 200ms ease;
-  }
-  html.scrolled #back-to-top {
-    opacity: 1;
-    pointer-events: auto;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }
 
 /* =========================================================================
-   Code blocks (shiki)
+   Hero (BCC-style)
    ========================================================================= */
-pre {
-  background: var(--astro-code-background) !important;
-  border: 1px solid var(--rule);
+.hero-headline {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  max-width: 1100px;
+  color: var(--ink);
+  margin-bottom: 18px;
 }
 
-.copy-code {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
+.hero-lede {
+  font-size: 1rem;
+  color: var(--ink);
+  max-width: 800px;
+  margin-bottom: 0;
+}
+
+/* =========================================================================
+   Two-column peer (Recent investments / Recent insights)
+   ========================================================================= */
+.peer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 96px;
+  margin-top: 64px;
+}
+
+@media (max-width: 768px) {
+  .peer-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+.column-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+  margin-bottom: 0;
+}
+
+.column-head h2 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin: 0;
+}
+
+.column-head a {
+  font-size: 0.875rem;
+  color: var(--accent);
+}
+
+/* =========================================================================
+   Entry rows — work (logo + name + desc) and writing (title + excerpt + meta)
+   ========================================================================= */
+.entry-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.entry-row:hover {
+  color: var(--ink);
+}
+
+.entry-row .entry-logo {
+  width: 96px;
+  height: 96px;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
   border: 1px solid var(--rule);
-  background: var(--surface);
   border-radius: 4px;
   color: var(--ink);
-  cursor: pointer;
-  transition: background 200ms ease, color 200ms ease;
+  font-size: 0.875rem;
+  font-weight: 600;
+  flex-shrink: 0;
 }
-.copy-code:hover {
-  background: var(--surface-strong);
-  color: var(--ink-strong);
+
+.entry-row .entry-body h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  color: var(--ink);
 }
-.copy-code:active {
-  transform: scale(0.94);
+
+.entry-row .entry-body p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  line-height: 1.5;
+  max-width: 60ch;
+}
+
+.entry-row .entry-body .entry-meta {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+
+.entry-row .entry-body .entry-meta span + span::before {
+  content: " / ";
+  color: var(--ink-mute);
+  margin: 0 2px;
+}
+
+/* Writing variant: no logo, full-width */
+.entry-row.entry-row--writing {
+  grid-template-columns: 1fr;
+}
+
+.entry-row--writing .entry-body h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* =========================================================================
+   Footer columns
+   ========================================================================= */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.footer-col {
+  font-size: 0.875rem;
+}
+
+.footer-col a {
+  color: var(--ink);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.footer-col a:hover {
+  color: var(--accent);
+}
+
+.footer-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+
+.footer-wordmark .glyph {
+  width: 20px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   Header
+   ========================================================================= */
+.header-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+
+.header-wordmark .glyph {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.header-nav {
+  display: flex;
+  gap: 32px;
+  font-size: 0.9375rem;
+}
+
+.header-nav a {
+  color: var(--ink);
+}
+
+.header-nav a:hover {
+  color: var(--accent);
+}
+
+/* =========================================================================
+   Portfolio grid (logo grid)
+   ========================================================================= */
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px 32px;
+  margin-top: 48px;
+}
+
+@media (max-width: 1024px) {
+  .logo-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .logo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.logo-cell {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 16px;
+  color: var(--ink);
+}
+
+.logo-cell .logo-mark {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.logo-cell .logo-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
 }
