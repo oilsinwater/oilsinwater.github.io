@@ -30,6 +30,28 @@ import { SITE } from "@consts";
           View work →
         </Link>
       </div>
+      <div class="mt-12 w-full border-t border-[var(--rule)] pt-8">
+        <h2 class="text-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
+          Still lost?
+        </h2>
+        <p class="mt-3 text-mono text-sm text-[var(--ink-muted)]">
+          Write to
+          <Link
+            href={`mailto:${SITE.EMAIL}`}
+            class="text-[var(--secondary)] underline-offset-4 hover:text-[var(--ink-strong)] hover:underline"
+          >
+            {SITE.EMAIL}
+          </Link>
+          , or open an issue in the
+          <Link
+            href="https://github.com/oilsinwater/oilsinwater.github.io/issues"
+            class="text-[var(--secondary)] underline-offset-4 hover:text-[var(--ink-strong)] hover:underline"
+          >
+            site tracker
+          </Link>
+          .
+        </p>
+      </div>
     </div>
   </Container>
 </Layout>
