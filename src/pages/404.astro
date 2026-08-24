@@ -1,19 +1,35 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
-import BackToPrevious from "@components/BackToPrevious.astro";
+import Link from "@components/Link.astro";
 import { SITE } from "@consts";
 ---
 
 <Layout title="404" description={SITE.DESCRIPTION}>
-  <Container>
-    <div class="mt-16 grid place-items-center gap-3">
-      <h4 class="animate text-2xl font-semibold text-black dark:text-white">
-        404: Page not found
-      </h4>
-      <span class="animate">
-        <BackToPrevious href="/">Go to home page</BackToPrevious>
-      </span>
+  <Container size="md">
+    <div class="grid place-items-center gap-6 py-24 text-center">
+      <div class="text-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
+        Error · 404
+      </div>
+      <h1 class="text-display-sm">This page is not on the network.</h1>
+      <p class="text-lede">
+        The URL you followed doesn't resolve to anything here. Try the
+        work index, or head back to the front door.
+      </p>
+      <div class="mt-4 flex gap-3">
+        <Link
+          href="/"
+          class="inline-flex items-center gap-2 rounded border border-[var(--rule-strong)] bg-[var(--surface)] px-4 py-2 text-mono text-sm text-[var(--ink-strong)] transition-all duration-200 hover:border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--secondary)]"
+        >
+          ← Home
+        </Link>
+        <Link
+          href="/projects"
+          class="inline-flex items-center gap-2 rounded border border-[var(--rule)] px-4 py-2 text-mono text-sm text-[var(--ink)] transition-all duration-200 hover:border-[var(--rule-strong)] hover:text-[var(--ink-strong)]"
+        >
+          View work →
+        </Link>
+      </div>
     </div>
   </Container>
 </Layout>

@@ -1,9 +1,7 @@
 ---
 import TableOfContentsHeading from "./TableOfContentsHeading.astro";
 
-// https://kld.dev/building-table-of-contents/
 const { headings } = Astro.props;
-const toc = buildToc(headings);
 
 export interface Heading {
   depth: number;
@@ -20,23 +18,29 @@ function buildToc(headings: Heading[]) {
     if (heading.depth === 2) {
       toc.push(heading);
     } else {
-      parentHeadings.get(heading.depth - 1).subheadings.push(heading);
+      parentHeadings.get(heading.depth - 1)?.subheadings.push(heading);
     }
   });
   return toc;
 }
+
+const toc = buildToc(headings);
 ---
 
 <details
   open
-  class="animate group rounded-lg border border-black/15 dark:border-white/20"
+  class="group my-10 rounded-md border border-[var(--rule)] bg-[var(--surface)]"
 >
   <summary
-    class="cursor-pointer rounded-t-lg px-3 py-1.5 font-medium transition-colors group-open:bg-black/5 hover:bg-black/5 dark:group-open:bg-white/5 hover:dark:bg-white/5"
-    >Table of Contents</summary
+    class="flex cursor-pointer items-center justify-between rounded-md px-4 py-3 text-mono text-xs uppercase tracking-wider text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-strong)]"
   >
-  <nav>
-    <ul class="py-3">
+    <span>Table of contents</span>
+    <span class="transition-transform group-open:rotate-180" aria-hidden="true">
+      ▾
+    </span>
+  </summary>
+  <nav class="border-t border-[var(--rule)] px-4 py-3">
+    <ul class="flex flex-col gap-1.5 text-sm">
       {toc.map((heading) => <TableOfContentsHeading heading={heading} />)}
     </ul>
   </nav>

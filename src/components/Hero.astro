@@ -1,0 +1,46 @@
+---
+import { SITE } from "@consts";
+---
+
+<section class="pt-4 pb-20 sm:pb-28">
+  <div class="flex flex-col gap-8">
+    <div class="flex items-center gap-3">
+      <span
+        class="inline-block size-2 rounded-full bg-[var(--primary)]"
+        aria-hidden="true"
+      ></span>
+      <span class="text-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
+        Portfolio · 2026
+      </span>
+    </div>
+
+    <h1 class="text-display max-w-4xl">
+      Designing systems at the edge of
+      <span class="text-[var(--secondary)]">cryptography, identity,</span>
+      and infrastructure.
+    </h1>
+
+    <p class="text-lede">
+      I'm {SITE.TITLE.split(' ')[0]}, a product designer working on the protocols that
+      connect people to networks, money, and each other. Currently exploring
+      decentralized identity, privacy-respecting data systems, and the design
+      problems at their seams.
+    </p>
+
+    <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-mono text-sm">
+      <a
+        href="#work"
+        class="inline-flex items-center gap-2 rounded border border-[var(--rule-strong)] bg-[var(--surface)] px-4 py-2 text-[var(--ink-strong)] transition-all duration-200 hover:border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--secondary)]"
+      >
+        View selected work
+        <span aria-hidden="true">→</span>
+      </a>
+      <a
+        href={`mailto:${SITE.EMAIL}`}
+        class="inline-flex items-center gap-2 text-[var(--ink)] underline-offset-4 transition-colors duration-200 hover:text-[var(--secondary)] hover:underline"
+      >
+        {SITE.EMAIL}
+      </a>
+    </div>
+  </div>
+</section>

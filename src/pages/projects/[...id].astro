@@ -3,9 +3,9 @@ import { type CollectionEntry, getCollection, render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
-import { readingTime } from "@lib/utils";
 import BackToPrevious from "@components/BackToPrevious.astro";
 import Link from "@components/Link.astro";
+import { readingTime } from "@lib/utils";
 import TableOfContents from "@components/TableOfContents.astro";
 
 export async function getStaticPaths() {
@@ -17,52 +17,61 @@ export async function getStaticPaths() {
     props: project,
   }));
 }
-type Props = CollectionEntry<"projects">;
 
+type Props = CollectionEntry<"projects">;
 const project = Astro.props;
 const { Content, headings } = await render(project);
 ---
 
 <Layout title={project.data.title} description={project.data.description}>
-  <Container>
-    <div class="animate">
-      <BackToPrevious href="/projects">Back to projects</BackToPrevious>
+  <Container size="lg">
+    <div class="mb-12">
+      <BackToPrevious href="/projects">Back to work</BackToPrevious>
     </div>
-    <div class="animate my-10 space-y-1">
-      <div class="flex items-center gap-1.5">
-        <div class="font-base text-sm">
-          <FormattedDate date={project.data.date} />
-        </div>
-        &bull;
-        {project.body && (
-          <div class="font-base text-sm">
-            {readingTime(project.body)}
-          </div>
-        )}     
+
+    <header class="mb-12 flex flex-col gap-6 border-b border-[var(--rule)] pb-12">
+      <div class="text-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
+        Project · <FormattedDate date={project.data.date} />
+        {
+          project.body && (
+            <>
+              <span class="mx-2 text-[var(--rule-strong)]">·</span>
+              <span>{readingTime(project.body)}</span>
+            </>
+          )
+        }
       </div>
-      <h1 class="text-3xl font-semibold text-black dark:text-white">
-        {project.data.title}
-      </h1>
+      <h1 class="text-display max-w-4xl">{project.data.title}</h1>
+      <p class="text-lede">{project.data.description}</p>
       {
         (project.data.demoURL || project.data.repoURL) && (
-          <nav class="flex gap-1">
+          <nav class="flex flex-wrap gap-3 text-mono text-sm">
             {project.data.demoURL && (
-              <Link href={project.data.demoURL} external>
-                demo
+              <Link
+                href={project.data.demoURL}
+                external
+                class="rounded border border-[var(--rule-strong)] px-3 py-1.5 text-[var(--ink-strong)] transition-colors hover:border-[var(--primary)] hover:text-[var(--secondary)]"
+              >
+                Demo
               </Link>
             )}
-            {project.data.demoURL && project.data.repoURL && <span>/</span>}
             {project.data.repoURL && (
-              <Link href={project.data.repoURL} external>
-                repo
+              <Link
+                href={project.data.repoURL}
+                external
+                class="rounded border border-[var(--rule)] px-3 py-1.5 text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink-strong)]"
+              >
+                Repository
               </Link>
             )}
           </nav>
         )
       }
-    </div>
-    <TableOfContents headings={headings} />
-    <article class="animate">
+    </header>
+
+    {headings.length > 0 && <TableOfContents headings={headings} />}
+
+    <article>
       <Content />
     </article>
   </Container>

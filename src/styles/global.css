@@ -2,148 +2,310 @@
 
 @plugin '@tailwindcss/typography';
 
-@custom-variant dark (&:is(.dark *));
+/* =========================================================================
+   Design tokens — Bain Capital Crypto palette, dark-only
+   =========================================================================
+   --bg       Canvas                #05142b  deep navy
+   --primary  Blue Gem              #340EAF  brand accent
+   --secondary Geyser               #D0E3E3  high-contrast tint / muted text
+   --ink      Body text             derived from secondary
+   --rule     Hairline borders      rgba(secondary, ~14%)
+   --surface  Elevated surface      rgba(secondary, ~4%)
+   ========================================================================= */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #05142b;
+  --primary: #340eaf;
+  --primary-soft: #4a2bbf;
+  --secondary: #d0e3e3;
+  --ink: #c8d6d6;
+  --ink-strong: #e6f0f0;
+  --ink-muted: #7a8a8a;
+  --rule: rgba(208, 227, 227, 0.12);
+  --rule-strong: rgba(208, 227, 227, 0.22);
+  --surface: rgba(208, 227, 227, 0.04);
+  --surface-strong: rgba(208, 227, 227, 0.07);
+
+  --astro-code-foreground: #d0e3e3;
+  --astro-code-background: #0a1f3d;
+  --astro-code-token-comment: #5d6e7a;
+  --astro-code-token-keyword: #8d85ff;
+  --astro-code-token-string: #d0e3e3;
+  --astro-code-token-function: #b3cceb;
+  --astro-code-token-constant: #b3cceb;
+  --astro-code-token-parameter: #4e8fdf;
+  --astro-code-token-string-expression: #bf7db6;
+  --astro-code-token-punctuation: #7a8a8a;
+  --astro-code-token-link: #8d85ff;
+}
 
 @theme {
   --font-sans: Geist Sans, ui-sans-serif, system-ui, sans-serif,
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-mono: Geist Mono, ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  --color-bg: var(--bg);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+
+  --tracking-tighter: -0.04em;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
 }
 
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
+/* Base reset: keep Tailwind v4 compatibility shims minimal — we override defaults below. */
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--color-rule);
   }
 }
 
-@layer utilities {
+/* =========================================================================
+   Page-level defaults
+   ========================================================================= */
+@layer base {
   html {
-    overflow-y: auto;
-    color-scheme: light;
-    scroll-padding-top: 100px;
-  }
-
-  html.dark {
-    color-scheme: dark;
+    background: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   html,
   body {
-    @apply size-full;
+    min-height: 100%;
   }
 
   body {
     @apply font-sans antialiased;
     @apply flex flex-col;
-    @apply bg-neutral-100 dark:bg-neutral-900;
-    @apply text-black/75 dark:text-white/75;
+    background: var(--bg);
+    color: var(--ink);
   }
 
-  header {
-    @apply fixed left-0 right-0 top-0 z-50 py-6;
-    @apply bg-neutral-100/75 dark:bg-neutral-900/75;
-    @apply saturate-200 backdrop-blur-xs;
+  /* Selection */
+  ::selection {
+    background: var(--primary);
+    color: var(--secondary);
+  }
+
+  /* Focus rings — consistent across the site */
+  :a,
+  button,
+  [role='button'],
+  input,
+  select,
+  textarea {
+    outline-color: var(--primary);
+    outline-offset: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Headings */
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--ink-strong);
+    letter-spacing: var(--tracking-tighter);
+    font-weight: 500;
+  }
+
+  hr {
+    border-color: var(--rule);
+  }
+}
+
+/* =========================================================================
+   Layout shell
+   ========================================================================= */
+@layer components {
+  header.site-header {
+    @apply fixed left-0 right-0 top-0 z-50;
+    padding: 1.25rem 0;
+    background: color-mix(in oklab, var(--bg) 78%, transparent);
+    backdrop-filter: saturate(160%) blur(10px);
+    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 240ms ease;
+  }
+
+  header.site-header.scrolled {
+    border-bottom-color: var(--rule);
   }
 
   main {
-    @apply flex-1 py-32;
+    @apply flex-1;
+    padding-top: clamp(7rem, 12vh, 10rem);
+    padding-bottom: clamp(6rem, 10vh, 9rem);
   }
 
-  footer {
-    @apply py-6 text-sm;
+  footer.site-footer {
+    @apply text-sm;
+    padding: 2rem 0 3rem;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-muted);
   }
 
+  /* Article prose — kept simple, dark canvas */
   article {
-    @apply prose prose-neutral max-w-full dark:prose-invert prose-img:mx-auto prose-img:my-auto;
-    @apply prose-headings:font-semibold;
-    @apply prose-headings:text-black dark:prose-headings:text-white;
+    @apply prose max-w-full;
+    --tw-prose-body: var(--ink);
+    --tw-prose-headings: var(--ink-strong);
+    --tw-prose-links: var(--secondary);
+    --tw-prose-bold: var(--ink-strong);
+    --tw-prose-quotes: var(--ink-strong);
+    --tw-prose-quote-borders: var(--primary);
+    --tw-prose-code: var(--ink-strong);
+    --tw-prose-pre-bg: var(--astro-code-background);
+    --tw-prose-th-borders: var(--rule-strong);
+    --tw-prose-td-borders: var(--rule);
+    --tw-prose-hr: var(--rule);
   }
-}
-
-@layer utilities {
+  article :where(h1, h2, h3, h4) {
+    letter-spacing: var(--tracking-tighter);
+    font-weight: 500;
+  }
   article a {
-    @apply font-sans text-current underline underline-offset-[3px];
-    @apply decoration-black/30 dark:decoration-white/30;
-    @apply transition-colors duration-300 ease-in-out;
+    color: var(--secondary);
+    text-decoration-color: color-mix(in oklab, var(--secondary) 30%, transparent);
+    text-underline-offset: 4px;
+    transition: color 240ms ease, text-decoration-color 240ms ease;
   }
   article a:hover {
-    @apply text-black dark:text-white;
-    @apply decoration-black/50 dark:decoration-white/50;
+    color: var(--ink-strong);
+    text-decoration-color: var(--primary);
   }
 }
 
-.animate {
-  @apply -translate-y-3 opacity-0;
-  @apply transition-all duration-300 ease-out;
+/* =========================================================================
+   Utility classes
+   ========================================================================= */
+@layer utilities {
+  .text-eyebrow {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wider);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .text-display {
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: var(--tracking-tighter);
+    font-weight: 500;
+    color: var(--ink-strong);
+  }
+
+  .text-display-sm {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tighter);
+    font-weight: 500;
+    color: var(--ink-strong);
+  }
+
+  .text-lede {
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 60ch;
+  }
+
+  .text-mono {
+    font-family: var(--font-mono);
+  }
+
+  .rule {
+    border-color: var(--rule);
+  }
+
+  .surface {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+  }
+
+  .surface-strong {
+    background: var(--surface-strong);
+    border: 1px solid var(--rule-strong);
+  }
+
+  .accent {
+    color: var(--secondary);
+  }
+
+  /* Subtle reveal-on-scroll for sections */
+  .reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 600ms ease, transform 600ms ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Back-to-top visibility */
+  html #back-to-top {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  html.scrolled #back-to-top {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
-.animate.show {
-  @apply translate-y-0 opacity-100;
-}
-
-html #back-to-top {
-  @apply pointer-events-none opacity-0;
-}
-
-html.scrolled #back-to-top {
-  @apply pointer-events-auto opacity-100;
-}
-
-/* shiki config */
+/* =========================================================================
+   Code blocks (shiki)
+   ========================================================================= */
 pre {
-  @apply border border-black/15 py-5 dark:border-white/20;
+  background: var(--astro-code-background) !important;
+  border: 1px solid var(--rule);
 }
 
-:root {
-  --astro-code-foreground: #09090b;
-  --astro-code-background: #fafafa;
-  --astro-code-token-comment: #a19595;
-  --astro-code-token-keyword: #f47067;
-  --astro-code-token-string: #00a99a;
-  --astro-code-token-function: #429996;
-  --astro-code-token-constant: #2b70c5;
-  --astro-code-token-parameter: #4e8fdf;
-  --astro-code-token-string-expression: #ae42a0;
-  --astro-code-token-punctuation: #8996a3;
-  --astro-code-token-link: #8d85ff;
-}
-
-.dark {
-  --astro-code-foreground: #fafafa;
-  --astro-code-background: #09090b;
-  --astro-code-token-comment: #a19595;
-  --astro-code-token-keyword: #f47067;
-  --astro-code-token-string: #00a99a;
-  --astro-code-token-function: #6eafad;
-  --astro-code-token-constant: #b3cceb;
-  --astro-code-token-parameter: #4e8fdf;
-  --astro-code-token-string-expression: #bf7db6;
-  --astro-code-token-punctuation: #8996a3;
-  --astro-code-token-link: #8d85ff;
-}
-
-/* copy code button on codeblocks */
 .copy-code {
-  @apply absolute right-3 top-3 grid size-9 place-content-center rounded-sm border border-black/15 bg-neutral-100 text-center duration-300 ease-in-out dark:border-white/20 dark:bg-neutral-900;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  border-radius: 4px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease;
 }
-
 .copy-code:hover {
-  @apply bg-[#E9E9E9] transition-colors dark:bg-[#232323];
+  background: var(--surface-strong);
+  color: var(--ink-strong);
 }
-
 .copy-code:active {
-  @apply scale-90 transition-transform;
+  transform: scale(0.94);
 }
