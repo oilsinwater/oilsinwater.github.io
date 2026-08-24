@@ -2,7 +2,7 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import EntryRow from "@components/EntryRow.astro";
-import { WRITING } from "@consts";
+import { WRITING, SITE, SOCIALS } from "@consts";
 
 const data = (await getCollection("blog"))
   .filter((p) => !p.data.draft)
@@ -16,31 +16,58 @@ const posts = data.reduce((acc: Acc, post) => {
   return acc;
 }, {});
 const years = Object.keys(posts).sort((a, b) => parseInt(b) - parseInt(a));
+
+const projects = (await getCollection("projects"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const labelClean = (t: string) => t.replace(/^#\s*example\s*[—\-]\s*/i, "").trim();
 ---
 
 <Layout title={WRITING.TITLE} description={WRITING.DESCRIPTION}>
-  <header style="border-bottom: 1px solid var(--rule); padding-bottom: 12px;">
-    <h2 style="font-size: 0.875rem; font-weight: 500; color: var(--accent); margin: 0;">
-      {WRITING.TITLE}
-    </h2>
-  </header>
+  <div class="insights-grid">
+    <aside class="insights-sidebar">
+      <h2>Recent work</h2>
+      {projects.map((p) => (
+        <a class="side-entry" href={`/projects/${p.id}`}>
+          <h3>{labelClean(p.data.title)}</h3>
+          <p>{p.data.description}</p>
+          <span class="side-meta">{"\u2192 View project"}</span>
+        </a>
+      ))}
+    </aside>
 
-  <div style="margin-top: 32px;">
-    {
-      years.map((year) => (
-        <section style="margin-bottom: 48px;">
-          <h3
-            style="font-size: 0.8125rem; color: var(--accent); margin: 0 0 8px 0; font-weight: 500;"
-          >
-            {year}
-          </h3>
-          <div>
-            {posts[year].map((p) => (
-              <EntryRow entry={p} />
-            ))}
-          </div>
-        </section>
-      ))
-    }
+    <div class="insights-body">
+      <header class="column-head" style="margin-bottom: 24px;">
+        <h2>{WRITING.TITLE}</h2>
+        <a href="/projects">View all work</a>
+      </header>
+
+      <div>
+        {years.map((year) => (
+          <section style="margin-bottom: 48px;">
+            <h3 style="font-size: 0.8125rem; color: var(--accent); margin: 0 0 12px 0; font-weight: 500;">
+              {year}
+            </h3>
+            <div>
+              {posts[year].map((p) => <EntryRow entry={p} />)}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+
+    <aside class="insights-rail">
+      <h2>Elsewhere</h2>
+      <ul>
+        {SOCIALS.map((s) => (
+          <li>
+            <a href={s.HREF}>{s.NAME}</a>
+          </li>
+        ))}
+        <li><a href={`mailto:${SITE.EMAIL}`}>Email</a></li>
+      </ul>
+    </aside>
   </div>
 </Layout>
