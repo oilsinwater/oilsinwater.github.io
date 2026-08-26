@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type Props = {
+  entry: CollectionEntry<"blog"> | CollectionEntry<"projects">;
+};
+
+const { entry } = Astro.props as { entry: CollectionEntry<"blog"> | CollectionEntry<"projects"> };
+const kind = entry.collection;
+
+const dateFmt = entry.data.date.toLocaleDateString("en-US", {
+  month: "2-digit",
+  day: "2-digit",
+  year: "numeric",
+});
+---
+
+<a
+  href={`/${kind}/${entry.id}`}
+  class:list={["entry-row", kind === "blog" && "entry-row--writing"]}
+>
+  {
+    kind === "projects" && (
+      <div class="entry-logo" aria-hidden="true">
+        {entry.data.title.replace(/^#\s*example\s*[—-]\s*/i, "").charAt(0).toUpperCase()}
+      </div>
+    )
+  }
+  <div class="entry-body">
+    <h3>{entry.data.title}</h3>
+    <p>{entry.data.description}</p>
+    {
+      kind === "blog" && entry.data.tags && (
+        <div class="entry-meta">
+          {entry.data.tags.map((t) => <span>{t}</span>)}
+          <span>{dateFmt}</span>
+        </div>
+      )
+    }
+    {
+      kind === "projects" && (
+        <div class="entry-meta">
+          <span>{dateFmt}</span>
+        </div>
+      )
+    }
+  </div>
+</a>

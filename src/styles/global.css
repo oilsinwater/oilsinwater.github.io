@@ -2,148 +2,520 @@
 
 @plugin '@tailwindcss/typography';
 
-@custom-variant dark (&:is(.dark *));
+/* =========================================================================
+   Palette — matches BCC's light surface:
+   --bg       canvas                 #ffffff
+   --ink      primary text           #0a0a0a (near-black)
+   --ink-mute secondary text         #595959
+   --rule     hairline rules          rgba(0,0,0,0.18)
+   --accent   Blue Gem — links/meta  #340EAF
+   ========================================================================= */
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --ink: #0a0a0a;
+  --ink-mute: #595959;
+  --rule: rgba(0, 0, 0, 0.18);
+  --rule-strong: rgba(0, 0, 0, 0.35);
+  --accent: #340eaf;
+
+  --astro-code-foreground: #0a0a0a;
+  --astro-code-background: #f5f5f5;
+  --astro-code-token-comment: #767676;
+  --astro-code-token-keyword: #c92a2a;
+  --astro-code-token-string: #1864ab;
+  --astro-code-token-function: #0a0a0a;
+  --astro-code-token-constant: #c92a2a;
+  --astro-code-token-parameter: #1864ab;
+  --astro-code-token-string-expression: #9c36b5;
+  --astro-code-token-punctuation: #595959;
+  --astro-code-token-link: #340eaf;
+}
 
 @theme {
   --font-sans: Geist Sans, ui-sans-serif, system-ui, sans-serif,
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-mono: Geist Mono, ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-mute: var(--ink-mute);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
 }
 
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--color-rule);
   }
-}
 
-@layer utilities {
   html {
-    overflow-y: auto;
-    color-scheme: light;
-    scroll-padding-top: 100px;
-  }
-
-  html.dark {
-    color-scheme: dark;
-  }
-
-  html,
-  body {
-    @apply size-full;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     @apply font-sans antialiased;
-    @apply flex flex-col;
-    @apply bg-neutral-100 dark:bg-neutral-900;
-    @apply text-black/75 dark:text-white/75;
+    background: var(--bg);
+    color: var(--ink);
   }
 
-  header {
-    @apply fixed left-0 right-0 top-0 z-50 py-6;
-    @apply bg-neutral-100/75 dark:bg-neutral-900/75;
-    @apply saturate-200 backdrop-blur-xs;
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  a:hover {
+    color: var(--ink);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  hr {
+    border-color: var(--rule);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+}
+
+/* =========================================================================
+   Page shell
+   ========================================================================= */
+@layer components {
+  .page {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 64px;
+  }
+
+  @media (max-width: 900px) {
+    .page { padding: 0 32px; }
+  }
+
+  header.site-header {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
   }
 
   main {
-    @apply flex-1 py-32;
+    padding: 56px 0 96px;
   }
 
-  footer {
-    @apply py-6 text-sm;
+  footer.site-footer {
+    padding: 36px 0 32px;
+    border-top: 1px solid var(--rule);
   }
 
+  /* Article prose — match the rest of the page, not the typography plugin defaults */
   article {
-    @apply prose prose-neutral max-w-full dark:prose-invert prose-img:mx-auto prose-img:my-auto;
-    @apply prose-headings:font-semibold;
-    @apply prose-headings:text-black dark:prose-headings:text-white;
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.6;
   }
-}
-
-@layer utilities {
+  article :where(h1, h2, h3, h4) {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-top: 1.6em;
+    margin-bottom: 0.4em;
+  }
+  article p {
+    margin-bottom: 1em;
+  }
   article a {
-    @apply font-sans text-current underline underline-offset-[3px];
-    @apply decoration-black/30 dark:decoration-white/30;
-    @apply transition-colors duration-300 ease-in-out;
+    color: var(--accent);
   }
   article a:hover {
-    @apply text-black dark:text-white;
-    @apply decoration-black/50 dark:decoration-white/50;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }
 
-.animate {
-  @apply -translate-y-3 opacity-0;
-  @apply transition-all duration-300 ease-out;
+/* =========================================================================
+   Hero (BCC-style)
+   ========================================================================= */
+.hero-headline {
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  max-width: 1100px;
+  color: var(--ink);
+  margin-bottom: 12px;
 }
 
-.animate.show {
-  @apply translate-y-0 opacity-100;
+.hero-lede {
+  font-size: 0.9375rem;
+  color: var(--ink);
+  max-width: 720px;
+  margin-bottom: 0;
 }
 
-html #back-to-top {
-  @apply pointer-events-none opacity-0;
+/* =========================================================================
+   Two-column peer (Recent investments / Recent insights)
+   ========================================================================= */
+.peer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 96px;
+  margin-top: 64px;
 }
 
-html.scrolled #back-to-top {
-  @apply pointer-events-auto opacity-100;
+@media (max-width: 768px) {
+  .peer-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
 }
 
-/* shiki config */
-pre {
-  @apply border border-black/15 py-5 dark:border-white/20;
+.column-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+  margin-bottom: 0;
 }
 
-:root {
-  --astro-code-foreground: #09090b;
-  --astro-code-background: #fafafa;
-  --astro-code-token-comment: #a19595;
-  --astro-code-token-keyword: #f47067;
-  --astro-code-token-string: #00a99a;
-  --astro-code-token-function: #429996;
-  --astro-code-token-constant: #2b70c5;
-  --astro-code-token-parameter: #4e8fdf;
-  --astro-code-token-string-expression: #ae42a0;
-  --astro-code-token-punctuation: #8996a3;
-  --astro-code-token-link: #8d85ff;
+.column-head h2 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin: 0;
 }
 
-.dark {
-  --astro-code-foreground: #fafafa;
-  --astro-code-background: #09090b;
-  --astro-code-token-comment: #a19595;
-  --astro-code-token-keyword: #f47067;
-  --astro-code-token-string: #00a99a;
-  --astro-code-token-function: #6eafad;
-  --astro-code-token-constant: #b3cceb;
-  --astro-code-token-parameter: #4e8fdf;
-  --astro-code-token-string-expression: #bf7db6;
-  --astro-code-token-punctuation: #8996a3;
-  --astro-code-token-link: #8d85ff;
+.column-head a {
+  font-size: 0.875rem;
+  color: var(--accent);
 }
 
-/* copy code button on codeblocks */
-.copy-code {
-  @apply absolute right-3 top-3 grid size-9 place-content-center rounded-sm border border-black/15 bg-neutral-100 text-center duration-300 ease-in-out dark:border-white/20 dark:bg-neutral-900;
+/* =========================================================================
+   Entry rows — work (logo + name + desc) and writing (title + excerpt + meta)
+   ========================================================================= */
+.entry-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
 }
 
-.copy-code:hover {
-  @apply bg-[#E9E9E9] transition-colors dark:bg-[#232323];
+.entry-row:hover {
+  color: var(--ink);
 }
 
-.copy-code:active {
-  @apply scale-90 transition-transform;
+.entry-row .entry-logo {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.entry-row .entry-body h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  color: var(--ink);
+}
+
+.entry-row .entry-body p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  line-height: 1.5;
+  max-width: 60ch;
+}
+
+.entry-row .entry-body .entry-meta {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+
+.entry-row .entry-body .entry-meta span + span::before {
+  content: " / ";
+  color: var(--ink-mute);
+  margin: 0 2px;
+}
+
+/* Writing variant: no logo, full-width */
+.entry-row.entry-row--writing {
+  grid-template-columns: 1fr;
+}
+
+.entry-row--writing .entry-body h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* =========================================================================
+   Footer columns
+   ========================================================================= */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.footer-col {
+  font-size: 0.875rem;
+}
+
+.footer-col a {
+  color: var(--ink);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.footer-col a:hover {
+  color: var(--accent);
+}
+
+.footer-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+
+.footer-wordmark .glyph {
+  width: 20px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   Header
+   ========================================================================= */
+.header-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.header-wordmark .glyph {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.header-nav {
+  display: flex;
+  gap: 28px;
+  font-size: 0.875rem;
+}
+
+.header-nav a {
+  color: var(--ink);
+}
+
+.header-nav a:hover {
+  color: var(--accent);
+}
+
+/* =========================================================================
+   Insights layout (3-col): past-work sidebar | article body | share rail
+   ========================================================================= */
+.insights-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr 180px;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .insights-grid {
+    grid-template-columns: 220px 1fr;
+  }
+  .insights-grid .insights-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+  .insights-grid .insights-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+    padding-right: 0;
+    padding-bottom: 24px;
+  }
+}
+
+.insights-sidebar {
+  border-right: 1px solid var(--rule);
+  padding-right: 24px;
+}
+
+.insights-sidebar h2 {
+  font-size: 0.8125rem;
+  color: var(--accent);
+  margin: 0 0 16px 0;
+  font-weight: 500;
+}
+
+.insights-sidebar .side-entry {
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.insights-sidebar .side-entry:hover {
+  color: var(--accent);
+}
+
+.insights-sidebar .side-entry h3 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+}
+
+.insights-sidebar .side-entry p {
+  font-size: 0.8125rem;
+  color: var(--ink);
+  margin: 0 0 6px 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.insights-sidebar .side-entry .side-meta {
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.insights-body article {
+  max-width: 720px;
+}
+
+.insights-rail {
+  border-left: 1px solid var(--rule);
+  padding-left: 24px;
+  position: sticky;
+  top: 120px;
+}
+
+.insights-rail h2 {
+  font-size: 0.8125rem;
+  color: var(--ink);
+  margin: 0 0 16px 0;
+  font-weight: 700;
+}
+
+.insights-rail ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.insights-rail li {
+  padding: 8px 0;
+  font-size: 0.875rem;
+}
+
+.insights-rail a {
+  color: var(--ink);
+}
+
+.insights-rail a:hover {
+  color: var(--accent);
+}
+
+/* =========================================================================
+   Portfolio grid (logo grid)
+   ========================================================================= */
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px 32px;
+  margin-top: 48px;
+}
+
+@media (max-width: 1024px) {
+  .logo-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .logo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.logo-cell {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 16px;
+  color: var(--ink);
+}
+
+.logo-cell .logo-mark {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.logo-cell .logo-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
 }

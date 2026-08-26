@@ -1,40 +1,51 @@
 import type { Metadata, Site, Socials } from "@types";
 
 export const SITE: Site = {
-  TITLE: "Astro Micro",
-  DESCRIPTION: "Astro Micro is an accessible and lightweight blog.",
-  EMAIL: "trevortylerlee@gmail.com",
-  NUM_POSTS_ON_HOMEPAGE: 5,
+  TITLE: "Philliph Drummond",
+  TAGLINE: "Designing systems at the edge of cryptography, identity, and infrastructure.",
+  DESCRIPTION:
+    "Portfolio and writing of Philliph Drummond — design, product, and the protocols underneath.",
+  EMAIL: "hello@philliphdrummond.com",
+  LOCATION: "Brooklyn, NY",
+  NUM_POSTS_ON_HOMEPAGE: 3,
   NUM_PROJECTS_ON_HOMEPAGE: 3,
 };
 
 export const HOME: Metadata = {
-  TITLE: "Home",
-  DESCRIPTION: "Astro Micro is an accessible theme for Astro.",
-};
-
-export const BLOG: Metadata = {
-  TITLE: "Blog",
-  DESCRIPTION: "A collection of articles on topics I am passionate about.",
-};
-
-export const PROJECTS: Metadata = {
-  TITLE: "Projects",
+  TITLE: "Philliph Drummond — Portfolio",
   DESCRIPTION:
-    "A collection of my projects with links to repositories and live demos.",
+    "Selected work and writing on cryptography, infrastructure, and product design.",
+};
+
+export const WORK: Metadata = {
+  TITLE: "Work",
+  DESCRIPTION:
+    "Selected projects — design systems, protocol interfaces, and infrastructure tooling.",
+};
+
+export const WRITING: Metadata = {
+  TITLE: "Writing",
+  DESCRIPTION:
+    "Notes on design, cryptography, and the protocols that connect them.",
+};
+
+export const ABOUT: Metadata = {
+  TITLE: "About",
+  DESCRIPTION:
+    "Background, principles, and how to get in touch.",
 };
 
 export const SOCIALS: Socials = [
   {
-    NAME: "X (formerly Twitter)",
-    HREF: "https://twitter.com/boogerbuttcheek",
-  },
-  {
     NAME: "GitHub",
-    HREF: "https://github.com/trevortylerlee",
+    HREF: "https://github.com/oilsinwater",
   },
   {
-    NAME: "Website",
-    HREF: "https://trevortylerlee.com",
+    NAME: "Are.na",
+    HREF: "https://www.are.na/philliph-drummond",
+  },
+  {
+    NAME: "LinkedIn",
+    HREF: "https://www.linkedin.com/in/philliphdrummond/",
   },
 ];

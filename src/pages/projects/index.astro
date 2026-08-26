@@ -1,32 +1,31 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
-import ArrowCard from "@components/ArrowCard.astro";
-import { PROJECTS } from "@consts";
+import { WORK } from "@consts";
 
 const projects = (await getCollection("projects"))
-  .filter((project) => !project.data.draft)
+  .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const cellLabel = (title: string) =>
+  title.replace(/^#\s*example\s*[—-]\s*/i, "").trim();
 ---
 
-<Layout title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION}>
-  <Container>
-    <aside data-pagefind-ignore>
-      <div class="space-y-10">
-        <div class="animate font-semibold text-black dark:text-white">
-          Projects
-        </div>
-        <ul class="animate not-prose flex flex-col gap-4">
-          {
-            projects.map((project) => (
-              <li>
-                <ArrowCard entry={project} />
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </aside>
-  </Container>
+<Layout title={WORK.TITLE} description={WORK.DESCRIPTION}>
+  <div class="logo-grid">
+    {
+      projects.map((p) => (
+        <a class="logo-cell" href={`/projects/${p.id}`}>
+          <div class="logo-mark">{cellLabel(p.data.title).charAt(0).toUpperCase()}</div>
+          <span class="logo-name">{cellLabel(p.data.title)}</span>
+        </a>
+      ))
+    }
+  </div>
+
+  {
+    projects.length === 0 && (
+      <p style="margin-top: 48px; color: var(--ink-mute);">No entries yet.</p>
+    )
+  }
 </Layout>
